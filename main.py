@@ -11,7 +11,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("-i", "--input-dir", type=str, required=True, help="The input directory of images.")
-    parser.add_argument("--model", "--repo-id", type=str, default=default_repo_id, help="The huggingface repo_id of the tagger")
+    parser.add_argument("--repo-id", "--model", type=str, default=default_repo_id, help="The huggingface repo_id of the tagger")
     parser.add_argument("--config-file", type=str, default=default_classifier_config_file, help="The config file of classifier")
     parser.add_argument("-a", "--display", action="store_true", help="Show tags on the terminal but not write to files.")
 
