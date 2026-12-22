@@ -1,0 +1,14 @@
+.venv
+.cache
+__pycache__
+
+# image folder
+image/*
+
+# model dir
+models/*
+
+# src dir
+src/danbooru-tag-taxonomy/*
+
+!.gitkeep

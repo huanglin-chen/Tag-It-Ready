@@ -1,0 +1,23 @@
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch
+torchaudio
+torchvision
+
+onnxruntime-gpu>= 1.27.0
+opencv-python
+numpy
+tqdm
+natsort
+pillow
+
+# download model
+huggingface_hub[hf_xet]
+
+# Florence
+# einops
+# timm
+# transformers == 4.49.0
+
+# llama
+# openai
