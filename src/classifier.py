@@ -33,6 +33,7 @@ class TagClassifier:
         self.max_tag_num = max(self.max_tag_num, -1)
 
         constraints = config_dict.get("constraints", {})
+        self.category_to_max_num = {category: 0 for category in self.category_order}
         for category in self.category_order:
             if constraints.get(category) and constraints[category].get("max_num") is not None:
                 self.category_to_max_num[category] = int(constraints[category]["max_num"])
