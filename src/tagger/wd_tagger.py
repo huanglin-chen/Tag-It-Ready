@@ -16,6 +16,7 @@ class WdEva02LargeTaggerV3:
     def __init__(
         self, 
         use_gpu_if_avail: bool = True, 
+        save_probs: bool = True,
         batch_size: int = 8, 
         force_retag: bool = False,
         rating_th: float = 1, 
@@ -38,6 +39,7 @@ class WdEva02LargeTaggerV3:
             print("GPU is not available while use_gpu_if_avail == True")
         self.providers = ["CUDAExecutionProvider"] if use_gpu else ["CPUExecutionProvider"]
 
+        self.save_probs = save_probs
         self.batch_size = batch_size
         self.force_retag = force_retag
         self.rating_th = rating_th
@@ -108,7 +110,8 @@ class WdEva02LargeTaggerV3:
                 raise ValueError(f"No valid images found: {input_dir}")
             # [len(image_paths), len(self.tags["name"])]
             probs = np.concatenate(probs, axis=0)
-            np.savez(npz_path, image_paths=np.array(image_paths), probs=probs)
+            if self.save_probs:
+                np.savez(npz_path, image_paths=np.array(image_paths), probs=probs)
         results = self._probs_to_tags(probs)
 
         return image_paths, results
