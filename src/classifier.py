@@ -49,7 +49,7 @@ class TagClassifier:
         model_dir = Path(__file__).parent.parent / "models" / self.repo_id.split("/")[-1]
         classified_tags_json = model_dir / "classified_tags.json"
         if not classified_tags_json.exists():
-            from tagger.classified_tags_init import classified_tags_init
+            from .tagger.classified_tags_init import classified_tags_init
             classified_tags_init(self.repo_id)
 
         load_dict = {}
