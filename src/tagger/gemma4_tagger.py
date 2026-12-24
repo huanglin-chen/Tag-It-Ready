@@ -33,7 +33,12 @@ class Gemma4Tagger:
         self.batch_size = batch_size
         self.max_tokens = max_tokens
         self.user_prompt = user_prompt
-        self.client = None
+        self.client: OpenAI = None
+        self.create_client()
+
+        model_ids = [model.id for model in self.client.models.list().data]
+        if self.MODEL not in model_ids:
+            raise ValueError(f"{self.MODEL} is not available. Available models: {model_ids}")
 
     def create_client(self):
         if self.client:
@@ -140,7 +145,7 @@ if __name__ == "__main__":
         exit(-1)
     tagger = Gemma4Tagger()
     image_paths, results = tagger.predict_dir(input_dir)
-    for i in range(10):
+    for i in range(min(len(image_paths), 10)):
         print(image_paths[i])
         print(results[i])
         print()

@@ -192,7 +192,7 @@ if __name__ == "__main__":
         exit(-1)
     tagger = WdEva02LargeTaggerV3()
     image_paths, results = tagger.predict_dir(input_dir)
-    for i in range(10):
+    for i in range(min(len(image_paths), 10)):
         print(image_paths[i])
         print(results[i])
         print()

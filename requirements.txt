@@ -20,4 +20,4 @@ huggingface_hub[hf_xet]
 # transformers == 4.49.0
 
 # llama
-# openai
+openai
